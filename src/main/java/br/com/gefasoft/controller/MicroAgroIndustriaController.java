@@ -3,6 +3,7 @@ package br.com.gefasoft.controller;
 import br.com.gefasoft.dto.MicroAgroIndustriaRequestDTO;
 import br.com.gefasoft.dto.MicroAgroIndustriaResponseDTO;
 import br.com.gefasoft.service.MicroAgroIndustriaService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,7 @@ public class MicroAgroIndustriaController {
     private final MicroAgroIndustriaService service;
 
     @PostMapping
-    public ResponseEntity<MicroAgroIndustriaResponseDTO> cadastrar (@RequestBody MicroAgroIndustriaRequestDTO dto){
+    public ResponseEntity<MicroAgroIndustriaResponseDTO> cadastrar (@Valid @RequestBody MicroAgroIndustriaRequestDTO dto){
         MicroAgroIndustriaResponseDTO response = service.cadastrar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -32,7 +33,7 @@ public class MicroAgroIndustriaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MicroAgroIndustriaResponseDTO> atualizar(@PathVariable Long id, @RequestBody MicroAgroIndustriaRequestDTO dto) {
+    public ResponseEntity<MicroAgroIndustriaResponseDTO> atualizar(@PathVariable Long id, @Valid @RequestBody MicroAgroIndustriaRequestDTO dto) {
         return ResponseEntity.ok(service.atualizar(id, dto));
     }
 
