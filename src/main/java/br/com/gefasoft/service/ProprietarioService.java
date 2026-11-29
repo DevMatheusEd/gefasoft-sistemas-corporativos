@@ -3,9 +3,11 @@ package br.com.gefasoft.service;
 import br.com.gefasoft.dto.ProprietarioRequestDTO;
 import br.com.gefasoft.dto.ProprietarioResponseDTO;
 
+import br.com.gefasoft.model.Perfil;
 import br.com.gefasoft.model.Proprietario;
 import br.com.gefasoft.repository.ProprietarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,9 +16,24 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProprietarioService {
     private final ProprietarioRepository repository;
+    private final PasswordEncoder passwordEncoder;
 
-    public ProprietarioResponseDTO cadastrar(ProprietarioRequestDTO dto){
-        Proprietario usuario= new Proprietario(null, dto.nome(), dto.senha(), dto.email(), new ArrayList<>());
+    public ProprietarioResponseDTO cadastrar(ProprietarioRequestDTO dto) {
+        if (repository.findByEmail(dto.email()).isPresent()) {
+            throw new IllegalArgumentException("E-mail já cadastrado.");
+        }
+
+        String senhaCriptografada = passwordEncoder.encode(dto.senha());
+
+        Proprietario usuario = new Proprietario(
+                null,
+                dto.nome(),
+                senhaCriptografada,
+                dto.email(),
+                Perfil.PROPRIETARIO,
+                new ArrayList<>()
+        );
+
         Proprietario userSalvo = repository.save(usuario);
         return toResponseDTO(userSalvo);
     }
@@ -50,13 +67,14 @@ public class ProprietarioService {
         repository.deleteById(id);
     }
 
-    public void editarSenha(Long id, String senhaAtual, String novaSenha){
+    public void editarSenha(Long id, String senhaAtual, String novaSenha) {
         Proprietario usuario = buscarPorId(id);
 
-        if (!usuario.getSenha().equals(senhaAtual)) {
+        if (!passwordEncoder.matches(senhaAtual, usuario.getSenha())) {
             throw new IllegalArgumentException("A senha atual está incorreta.");
         }
-        usuario.setSenha(novaSenha);
+
+        usuario.setSenha(passwordEncoder.encode(novaSenha));
         repository.save(usuario);
     }
 
