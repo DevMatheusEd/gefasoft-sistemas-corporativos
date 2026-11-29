@@ -45,16 +45,21 @@ public class ProprietarioService {
                 .toList();
     }
 
-    public Proprietario buscarPorId(Long id){
+    public ProprietarioResponseDTO buscarPorId(Long id){
+        return toResponseDTO(buscarEntidadePorId(id));
+    }
+
+    public Proprietario buscarEntidadePorId(Long id){
         return repository.findById(id)
-                .orElseThrow(()-> new IllegalArgumentException("Proprietário de id" + id + " inexistente"));
+                .orElseThrow(()-> new IllegalArgumentException("Proprietário de id " + id + " inexistente"));
     }
 
     public ProprietarioResponseDTO atualizar(Long id, ProprietarioRequestDTO dto) {
-        Proprietario usuario = buscarPorId(id);
+        Proprietario usuario = buscarEntidadePorId(id);
 
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email());
+        usuario.setSenha(passwordEncoder.encode(dto.senha()));
 
         Proprietario atualizado = repository.save(usuario);
         return toResponseDTO(atualizado);
@@ -68,7 +73,7 @@ public class ProprietarioService {
     }
 
     public void editarSenha(Long id, String senhaAtual, String novaSenha) {
-        Proprietario usuario = buscarPorId(id);
+        Proprietario usuario = buscarEntidadePorId(id);
 
         if (!passwordEncoder.matches(senhaAtual, usuario.getSenha())) {
             throw new IllegalArgumentException("A senha atual está incorreta.");

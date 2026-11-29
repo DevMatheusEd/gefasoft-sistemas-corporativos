@@ -17,7 +17,7 @@ public class MicroAgroIndustriaService {
     private final ProprietarioService proprietarioService;
 
     public MicroAgroIndustriaResponseDTO cadastrar(MicroAgroIndustriaRequestDTO dto){
-        Proprietario proprietario = proprietarioService.buscarPorId(dto.proprietarioId());
+        Proprietario proprietario = proprietarioService.buscarEntidadePorId(dto.proprietarioId());
         MicroAgroIndustria industria = new MicroAgroIndustria(null, dto.nome(), proprietario);
         MicroAgroIndustria salva = repository.save(industria);
         return toResponseDTO(salva);
@@ -38,8 +38,10 @@ public class MicroAgroIndustriaService {
 
     public MicroAgroIndustriaResponseDTO atualizar(Long id, MicroAgroIndustriaRequestDTO dto) {
         MicroAgroIndustria industria = buscarEntidadePorId(id);
+        Proprietario proprietario = proprietarioService.buscarEntidadePorId(dto.proprietarioId());
 
         industria.setNome(dto.nome());
+        industria.setProprietario(proprietario);
 
         MicroAgroIndustria atualizado = repository.save(industria);
         return toResponseDTO(atualizado);
