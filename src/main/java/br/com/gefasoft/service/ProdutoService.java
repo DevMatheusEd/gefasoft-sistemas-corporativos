@@ -34,6 +34,13 @@ public class ProdutoService {
                 .toList();
     }
 
+    public List<ProdutoResponseDTO> buscarPorNome(String nome) {
+        return repository.findByNomeContainingIgnoreCase(nome)
+                .stream()
+                .map(ProdutoResponseDTO::new)
+                .toList();
+    }
+
     public ProdutoResponseDTO buscarPorId(Long id) {
         Produto produto = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado."));

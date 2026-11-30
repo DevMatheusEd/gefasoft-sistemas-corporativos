@@ -25,8 +25,12 @@ public class ProdutoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProdutoResponseDTO>> listarTodos() {
-        return ResponseEntity.ok(service.listarTodos());
+    public ResponseEntity<List<ProdutoResponseDTO>> listarTodos(
+            @RequestParam(required = false) String nome) {
+        List<ProdutoResponseDTO> produtos = nome == null
+                ? service.listarTodos()
+                : service.buscarPorNome(nome);
+        return ResponseEntity.ok(produtos);
     }
 
     @GetMapping("/{id}")
