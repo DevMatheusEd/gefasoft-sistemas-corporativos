@@ -21,7 +21,6 @@ public class ProprietarioService {
         usuario.setSenha(dto.senha());
         usuario.setEmail(dto.email());
         usuario.setIndustrias(new ArrayList<>());
-        usuario.setProdutos(new ArrayList<>());
 
         Proprietario userSalvo = repository.save(usuario);
         return toResponseDTO(userSalvo);
