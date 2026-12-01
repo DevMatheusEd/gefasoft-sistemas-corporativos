@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface MicroAgroIndustriaRepository extends JpaRepository<MicroAgroIndustria, Long>{
     List<MicroAgroIndustria> findByNomeContainingIgnoreCase(String nome);
+    List<MicroAgroIndustria> findByProprietarioId(Long proprietarioId);
+    List<MicroAgroIndustria> findByNomeContainingIgnoreCaseAndProprietarioId(String nome, Long proprietarioId);
 }
