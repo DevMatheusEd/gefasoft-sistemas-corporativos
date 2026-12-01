@@ -70,7 +70,7 @@ public class ProprietarioService {
 
         repository.findByEmail(dto.email()).ifPresent(outro -> {
             if (!outro.getId().equals(id)) {
-                throw new IllegalArgumentException("E-mail já cadastrado.");
+                throw new IllegalArgumentException("E-mail inválido.");
             }
         });
 
@@ -92,7 +92,7 @@ public class ProprietarioService {
         Proprietario usuario = buscarEntidadePorId(id);
 
         if (!passwordEncoder.matches(senhaAtual, usuario.getSenha())) {
-            throw new IllegalArgumentException("A senha atual está incorreta.");
+            throw new IllegalArgumentException("A senha atual incorreta.");
         }
 
         usuario.setSenha(passwordEncoder.encode(novaSenha));
@@ -112,7 +112,7 @@ public class ProprietarioService {
         boolean isProprioDono = logado != null && logado.getId().equals(idAlvo);
 
         if (!isAdmin && !isProprioDono) {
-            throw new AccessDeniedException("Você não tem permissão para acessar ou alterar dados de outro proprietário.");
+            throw new AccessDeniedException("Você não tem permissão para essa açao.");
         }
     }
 

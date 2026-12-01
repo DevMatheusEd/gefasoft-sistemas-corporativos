@@ -93,14 +93,14 @@ public class MicroAgroIndustriaService {
     private void validarDonoDaIndustria(MicroAgroIndustria industria, Proprietario logado) {
         if (logado.getPerfil() != Perfil.ADMIN
                 && !industria.getProprietario().getId().equals(logado.getId())) {
-            throw new AccessDeniedException("Voce nao tem permissao para alterar esta microindustria");
+            throw new AccessDeniedException("Voce nao tem permissao para esta acao");
         }
     }
 
     private void validarProprietario(Long proprietarioId, Proprietario logado) {
         if (logado.getPerfil() != Perfil.ADMIN
                 && !proprietarioId.equals(logado.getId())) {
-            throw new AccessDeniedException("Voce nao pode atribuir microindustria a outro proprietario");
+            throw new AccessDeniedException("Voce nao tem permissao para esta acao");
         }
     }
 }
