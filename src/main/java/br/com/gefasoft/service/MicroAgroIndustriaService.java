@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -21,7 +22,7 @@ public class MicroAgroIndustriaService {
     public MicroAgroIndustriaResponseDTO cadastrar(MicroAgroIndustriaRequestDTO dto, Proprietario logado) {
         validarProprietario(dto.proprietarioId(), logado);
         Proprietario proprietario = proprietarioService.buscarEntidadePorId(dto.proprietarioId());
-        MicroAgroIndustria industria = new MicroAgroIndustria(null, dto.nome(), proprietario);
+        MicroAgroIndustria industria = new MicroAgroIndustria(null, dto.nome(), proprietario, new ArrayList<>());
         MicroAgroIndustria salva = repository.save(industria);
         return toResponseDTO(salva);
     }

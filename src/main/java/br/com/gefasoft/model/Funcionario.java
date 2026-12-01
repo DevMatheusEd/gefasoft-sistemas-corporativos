@@ -14,8 +14,11 @@ public class Funcionario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 150)
     private String nome;
+    @Column(nullable = false)
     private String funcao;
+    @Column(nullable = false)
     private Boolean ativo = true;
 
     @ManyToOne(optional = false)

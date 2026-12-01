@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Data
 @AllArgsConstructor
@@ -19,4 +21,7 @@ public class MicroAgroIndustria {
     @ManyToOne(optional = false)
     @JoinColumn(name = "proprietario_id", nullable = false)   // tem um dono
     private Proprietario proprietario;
+
+    @OneToMany(mappedBy = "microAgroIndustria")
+    private List<Funcionario> funcionarios;
 }
