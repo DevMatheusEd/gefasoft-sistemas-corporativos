@@ -17,7 +17,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @Table(name = "tb_proprietario")
-public class Proprietario {
+public class Proprietario implements UserDetails{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
