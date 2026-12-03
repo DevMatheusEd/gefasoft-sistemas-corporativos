@@ -91,17 +91,22 @@ public class MicroAgroIndustriaService {
                 .orElseThrow(() -> new IllegalArgumentException("Micro industria com id " + id + " inexistente"));
     }
 
-    private void validarDonoDaIndustria(MicroAgroIndustria industria, Proprietario logado) {
-        if (logado.getPerfil() != Perfil.ADMIN
+    public void validarDonoDaIndustria(MicroAgroIndustria industria, Proprietario logado) {
+        if ( logado == null || logado.getPerfil() != Perfil.ADMIN
                 && !industria.getProprietario().getId().equals(logado.getId())) {
             throw new AccessDeniedException("Voce nao tem permissao para esta acao");
         }
     }
 
     private void validarProprietario(Long proprietarioId, Proprietario logado) {
-        if (logado.getPerfil() != Perfil.ADMIN
+        if (logado == null || logado.getPerfil() != Perfil.ADMIN
                 && !proprietarioId.equals(logado.getId())) {
             throw new AccessDeniedException("Voce nao tem permissao para esta acao");
         }
+    }
+    public MicroAgroIndustria buscarEntidadeEValidarDono(Long id, Proprietario logado) {
+        MicroAgroIndustria industria = buscarEntidadePorId(id);
+        validarDonoDaIndustria(industria, logado);
+        return industria;
     }
 }
