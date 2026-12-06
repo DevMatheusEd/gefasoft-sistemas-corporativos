@@ -11,7 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name="tb_industria")
-public class MicroAgroIndustria {
+public class MicroIndustria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,6 +21,6 @@ public class MicroAgroIndustria {
     @JoinColumn(name = "proprietario_id", nullable = false)   // tem um dono
     private Proprietario proprietario;
 
-    @OneToMany(mappedBy = "microAgroIndustria")
+    @OneToMany(mappedBy = "microIndustria")
     private List<Funcionario> funcionarios;
 }

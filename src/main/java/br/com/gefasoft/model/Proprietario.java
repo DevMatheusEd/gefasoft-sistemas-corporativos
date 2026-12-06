@@ -33,7 +33,7 @@ public class Proprietario implements UserDetails{
     private Perfil perfil;
 
     @OneToMany(mappedBy = "proprietario")
-    private List<MicroAgroIndustria> industrias = new ArrayList<>();
+    private List<MicroIndustria> industrias = new ArrayList<>();
 
     protected Proprietario(){}
 

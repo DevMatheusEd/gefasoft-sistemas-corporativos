@@ -3,11 +3,10 @@ package br.com.gefasoft.service;
 import br.com.gefasoft.dto.FuncionarioRequestDTO;
 import br.com.gefasoft.dto.FuncionarioResponseDTO;
 import br.com.gefasoft.model.Funcionario;
-import br.com.gefasoft.model.MicroAgroIndustria;
+import br.com.gefasoft.model.MicroIndustria;
 import br.com.gefasoft.model.Perfil;
 import br.com.gefasoft.model.Proprietario;
 import br.com.gefasoft.repository.FuncionarioRepository;
-import br.com.gefasoft.service.MicroAgroIndustriaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,17 +17,17 @@ import java.util.List;
 public class FuncionarioService {
 
     private final FuncionarioRepository repository;
-    private final MicroAgroIndustriaService microAgroIndustriaService;
+    private final MicroIndustriaService microIndustriaService;
 
     // CREATE
     public FuncionarioResponseDTO cadastrar(FuncionarioRequestDTO dto, Proprietario logado) {
-        MicroAgroIndustria industria = microAgroIndustriaService.buscarEntidadeEValidarDono(dto.microAgroIndustriaId(), logado);
+        MicroIndustria industria = microIndustriaService.buscarEntidadeEValidarDono(dto.microAgroIndustriaId(), logado);
 
         Funcionario funcionario = new Funcionario();
         funcionario.setNome(dto.nome());
         funcionario.setFuncao(dto.funcao());
         funcionario.setAtivo(true);
-        funcionario.setMicroAgroIndustria(industria);
+        funcionario.setMicroIndustria(industria);
 
         Funcionario salvo = repository.save(funcionario);
         return toResponseDTO(salvo);
@@ -41,7 +40,7 @@ public class FuncionarioService {
         if (logado.getPerfil() == Perfil.ADMIN) {
             funcionarios = repository.findAll();
         } else {
-            funcionarios = repository.findByMicroAgroIndustriaProprietarioId(logado.getId());
+            funcionarios = repository.findByMicroIndustriaProprietarioId(logado.getId());
         }
         return funcionarios.stream()
                 .map(this::toResponseDTO)
@@ -57,11 +56,11 @@ public class FuncionarioService {
     // UPDATE
     public FuncionarioResponseDTO atualizar(Long id, FuncionarioRequestDTO dto, Proprietario logado) {
         Funcionario funcionario = buscarFuncionarioEValidarDono(id, logado);
-        MicroAgroIndustria novaIndustria = microAgroIndustriaService.buscarEntidadeEValidarDono(dto.microAgroIndustriaId(), logado);
+        MicroIndustria novaIndustria = microIndustriaService.buscarEntidadeEValidarDono(dto.microAgroIndustriaId(), logado);
 
         funcionario.setNome(dto.nome());
         funcionario.setFuncao(dto.funcao());
-        funcionario.setMicroAgroIndustria(novaIndustria);
+        funcionario.setMicroIndustria(novaIndustria);
 
         Funcionario atualizado = repository.save(funcionario);
         return toResponseDTO(atualizado);
@@ -85,7 +84,7 @@ public class FuncionarioService {
         Funcionario funcionario = repository.findById(funcionarioId)
                 .orElseThrow(() -> new IllegalArgumentException("Funcionário não encontrado com o ID: " + funcionarioId));
 
-        microAgroIndustriaService.validarDonoDaIndustria(funcionario.getMicroAgroIndustria(), logado);
+        microIndustriaService.validarDonoDaIndustria(funcionario.getMicroIndustria(), logado);
         return funcionario;
     }
 
@@ -95,7 +94,7 @@ public class FuncionarioService {
                 funcionario.getNome(),
                 funcionario.getFuncao(),
                 funcionario.getAtivo(),
-                funcionario.getMicroAgroIndustria().getNome()
+                funcionario.getMicroIndustria().getNome()
         );
     }
 }

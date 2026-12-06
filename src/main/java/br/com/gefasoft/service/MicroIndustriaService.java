@@ -1,11 +1,11 @@
 package br.com.gefasoft.service;
 
-import br.com.gefasoft.dto.MicroAgroIndustriaRequestDTO;
-import br.com.gefasoft.dto.MicroAgroIndustriaResponseDTO;
-import br.com.gefasoft.model.MicroAgroIndustria;
+import br.com.gefasoft.dto.MicroIndustriaRequestDTO;
+import br.com.gefasoft.dto.MicroIndustriaResponseDTO;
+import br.com.gefasoft.model.MicroIndustria;
 import br.com.gefasoft.model.Perfil;
 import br.com.gefasoft.model.Proprietario;
-import br.com.gefasoft.repository.MicroAgroIndustriaRepository;
+import br.com.gefasoft.repository.MicroIndustriaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -15,19 +15,19 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class MicroAgroIndustriaService {
-    private final MicroAgroIndustriaRepository repository;
+public class MicroIndustriaService {
+    private final MicroIndustriaRepository repository;
     private final ProprietarioService proprietarioService;
 
-    public MicroAgroIndustriaResponseDTO cadastrar(MicroAgroIndustriaRequestDTO dto, Proprietario logado) {
+    public MicroIndustriaResponseDTO cadastrar(MicroIndustriaRequestDTO dto, Proprietario logado) {
         validarProprietario(dto.proprietarioId(), logado);
         Proprietario proprietario = proprietarioService.buscarEntidadePorId(dto.proprietarioId());
-        MicroAgroIndustria industria = new MicroAgroIndustria(null, dto.nome(), proprietario, new ArrayList<>());
-        MicroAgroIndustria salva = repository.save(industria);
+        MicroIndustria industria = new MicroIndustria(null, dto.nome(), proprietario, new ArrayList<>());
+        MicroIndustria salva = repository.save(industria);
         return toResponseDTO(salva);
     }
 
-    public List<MicroAgroIndustriaResponseDTO> listarTodos(Proprietario logado) {
+    public List<MicroIndustriaResponseDTO> listarTodos(Proprietario logado) {
         if (logado.getPerfil() == Perfil.ADMIN) {
             return repository.findAll()
                     .stream()
@@ -40,14 +40,14 @@ public class MicroAgroIndustriaService {
                 .toList();
     }
 
-    public MicroAgroIndustriaResponseDTO buscarPorId(Long id, Proprietario logado) {
-        MicroAgroIndustria industria = buscarEntidadePorId(id);
+    public MicroIndustriaResponseDTO buscarPorId(Long id, Proprietario logado) {
+        MicroIndustria industria = buscarEntidadePorId(id);
         validarDonoDaIndustria(industria, logado);
         return toResponseDTO(industria);
     }
 
-    public MicroAgroIndustriaResponseDTO atualizar(Long id, MicroAgroIndustriaRequestDTO dto, Proprietario logado) {
-        MicroAgroIndustria industria = buscarEntidadePorId(id);
+    public MicroIndustriaResponseDTO atualizar(Long id, MicroIndustriaRequestDTO dto, Proprietario logado) {
+        MicroIndustria industria = buscarEntidadePorId(id);
         validarDonoDaIndustria(industria, logado);
         validarProprietario(dto.proprietarioId(), logado);
 
@@ -55,11 +55,11 @@ public class MicroAgroIndustriaService {
         industria.setNome(dto.nome());
         industria.setProprietario(proprietario);
 
-        MicroAgroIndustria atualizado = repository.save(industria);
+        MicroIndustria atualizado = repository.save(industria);
         return toResponseDTO(atualizado);
     }
 
-    public List<MicroAgroIndustriaResponseDTO> buscarPorNome(String nome, Proprietario logado) {
+    public List<MicroIndustriaResponseDTO> buscarPorNome(String nome, Proprietario logado) {
         if (logado.getPerfil() == Perfil.ADMIN) {
             return repository.findByNomeContainingIgnoreCase(nome)
                     .stream()
@@ -73,25 +73,25 @@ public class MicroAgroIndustriaService {
     }
 
     public void excluir(Long id, Proprietario logado) {
-        MicroAgroIndustria industria = buscarEntidadePorId(id);
+        MicroIndustria industria = buscarEntidadePorId(id);
         validarDonoDaIndustria(industria, logado);
         repository.delete(industria);
     }
 
-    private MicroAgroIndustriaResponseDTO toResponseDTO(MicroAgroIndustria industria) {
-        return new MicroAgroIndustriaResponseDTO(
+    private MicroIndustriaResponseDTO toResponseDTO(MicroIndustria industria) {
+        return new MicroIndustriaResponseDTO(
                 industria.getId(),
                 industria.getNome(),
                 industria.getProprietario().getNome()
         );
     }
 
-    private MicroAgroIndustria buscarEntidadePorId(Long id) {
+    private MicroIndustria buscarEntidadePorId(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Micro industria com id " + id + " inexistente"));
     }
 
-    public void validarDonoDaIndustria(MicroAgroIndustria industria, Proprietario logado) {
+    public void validarDonoDaIndustria(MicroIndustria industria, Proprietario logado) {
         if ( logado == null || logado.getPerfil() != Perfil.ADMIN
                 && !industria.getProprietario().getId().equals(logado.getId())) {
             throw new AccessDeniedException("Voce nao tem permissao para esta acao");
@@ -104,8 +104,8 @@ public class MicroAgroIndustriaService {
             throw new AccessDeniedException("Voce nao tem permissao para esta acao");
         }
     }
-    public MicroAgroIndustria buscarEntidadeEValidarDono(Long id, Proprietario logado) {
-        MicroAgroIndustria industria = buscarEntidadePorId(id);
+    public MicroIndustria buscarEntidadeEValidarDono(Long id, Proprietario logado) {
+        MicroIndustria industria = buscarEntidadePorId(id);
         validarDonoDaIndustria(industria, logado);
         return industria;
     }

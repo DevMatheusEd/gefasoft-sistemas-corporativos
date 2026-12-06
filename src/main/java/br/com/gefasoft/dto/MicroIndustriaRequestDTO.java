@@ -5,11 +5,11 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-public record MicroAgroIndustriaRequestDTO(@NotNull
+public record MicroIndustriaRequestDTO(@NotNull
                                            @NotBlank
                                            @Size(min = 3, max = 100)
                                            String nome,
-                                           @NotNull
+                                       @NotNull
                                            @Positive
                                            Long proprietarioId) {
 }

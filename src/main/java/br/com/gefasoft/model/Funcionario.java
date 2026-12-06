@@ -24,5 +24,5 @@ public class Funcionario {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "micro_agroindustria_id", nullable = false)
-    private MicroAgroIndustria microAgroIndustria;
+    private MicroIndustria microIndustria;
 }
