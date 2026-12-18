@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:8080
+
+### US 01 - Cadastrar proprietário -> 201 Created
+POST {{baseUrl}}/auth/registrar
+Content-Type: application/json
+
+{
+  "nome": "Ana",
+  "email": "ana@gefasoft.com",
+  "senha": "senha1234"
+}
+
+### Login -> 200 OK
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@gefasoft.com",
+  "senha": "senha1234"
+}
+
+> {%
+    client.global.set("token_ana", response.body.token);
+%}
+
+### US 02 - Cadastrar micro industria para si mesmo -> 201 Created
+POST {{baseUrl}}/micro_industrias
+Authorization: Bearer {{token_ana}}
+Content-Type: application/json
+
+{
+  "nome": "Laticínios Vale Verde",
+  "proprietarioId": 1
+}
+
+> {%
+    client.global.set("industria_ana_id", response.body.id);
+%}
+
+### US 03 - Pesquisar indústria por nome -> 200 OK
+GET {{baseUrl}}/micro_industrias/pesquisar?nome=Val
+Authorization: Bearer {{token_ana}}
+
+### US 04 - Cadastrar funcionario
+POST {{baseUrl}}/funcionarios
+Authorization: Bearer {{token_ana}}
+Content-Type: application/json
+
+{
+  "nome": "Wagner Pereira",
+  "funcao": "Queijeiro",
+  "microAgroIndustriaId": {{industria_ana_id}}
+}
+
+> {%
+    client.global.set("funcionario_ana_id", response.body.id);
+%}
+
+### US 05 - Inativar funcionário (Soft Delete -> ativo = false) -> 204 No Content
+DELETE {{baseUrl}}/funcionarios/{{funcionario_ana_id}}
+Authorization: Bearer {{token_ana}}
+
+### US 06 - Ativar funcionario -> 204 No Content
+PATCH {{baseUrl}}/funcionarios/{{funcionario_ana_id}}/ativar
+Authorization: Bearer {{token_ana}}
+
+### US 07 -  Listar funcionários
+GET {{baseUrl}}/funcionarios
+Authorization: Bearer {{token_ana}}
